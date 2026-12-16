@@ -6,6 +6,8 @@
   before it starts; at the start of work, check the open branches and worktrees for conflicts.
 - **The main checkout is the user's**: never commit, switch, stash or reset there; a branch checked out there moves
   only by `git merge --ff-only` to a commit built and checked in a worktree.
+  Exception: a small change the user already made and tested there (a lock upgrade, say) is committed there directly,
+  on the user's go-ahead, with only its files; the checks before a push stay the same.
 - Merge into the main branch often while the work is bug-free, and the main branch back into the open branches when it
   moves. When an implementation is done: merge it, remove its worktree, delete the branch locally and on every remote.
 - Releases are built from an up-to-date main branch, never a feature branch; the release commit gets an annotated tag,
